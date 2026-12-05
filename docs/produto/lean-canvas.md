@@ -11,18 +11,18 @@ Ordem de preenchimento (slide 30 da Aula 01): problema → segmentos → propost
 Em empresas de serviços profissionais de tecnologia, o Gerente de Projetos (PM) abre Requisições de Recurso (RRs) para ter pessoas no início de cada projeto e não consegue saber, de forma confiável, quais estão em risco e o que fazer primeiro.
 
 1. **Visibilidade fragmentada:** não há uma visão única do estado de todas as RRs do PM.
-2. **Problemas descobertos tarde:** rejeições, bloqueios de configuração e viagens pendentes aparecem perto da data de início.
+2. **Problemas descobertos tarde:** bloqueios de configuração e viagens recusadas aparecem perto da data de início.
 3. **Automação falha em silêncio:** RRs ficam paradas por falta de pré-requisito, sem aviso.
-4. **Cobrança manual:** o PM persegue parceiros e aprovadores.
+4. **Cobrança manual:** o PM cobra o gestor da viagem quando o início do projeto é antes do fim do prazo de resposta (depois do prazo, a viagem é aprovada automaticamente). *(A cobrança de parceiros também existe, mas fica fora do MVP junto com as RRs de parceiro.)*
 5. **Risco de começar o projeto sem recurso**, com impacto no cliente.
 
 **Alternativas atuais:**
 - Relatórios e listas em telas separadas, com o PM juntando os dados e deduzindo a ação.
-- Cobrança manual de parceiros e aprovadores por e-mail e chat corporativo.
+- Cobrança manual de aprovadores por e-mail e chat corporativo.
 
 ## 2. Segmentos de clientes
 
-- **Usuário principal:** Gerente de Projetos (PM) que depende de RRs de parceiro e internas.
+- **Usuário principal:** Gerente de Projetos (PM) que depende de RRs internas. As RRs de parceiro ficam para uma evolução futura, porque o processo ainda não está totalmente implementado na operação.
 - **Usuário secundário:** Gerente de Recursos (RM), que também gerencia RRs e recursos e recebe as escalações do PM.
 - **Early adopters:** os 1 ou 2 PMs entrevistados no checkpoint 02, que também testam o protótipo no checkpoint 03.
 
@@ -31,7 +31,7 @@ Em empresas de serviços profissionais de tecnologia, o Gerente de Projetos (PM)
 **PM Journey: a próxima ação certa para cada requisição de recurso, explicada pela IA e a até 3 cliques.** (P5)
 
 O diferencial da IA, decidido no grill (P1):
-- **Combina sinais** (tipo da RR, dias até o início, histórico do parceiro, SLA, viagem e pré-requisitos) numa **prioridade única de risco** da carteira do PM, algo que regras com pesos fixos não fazem bem.
+- **Combina sinais** (dias até o início, tempo parado no status, tentativas da automação, viagem recusada ou pendente perto do início, e pré-requisitos) numa **prioridade única de risco** da carteira do PM, algo que regras com pesos fixos não fazem bem.
 - **Justifica em linguagem natural** por que cada ação vem antes das outras, para o PM agir com confiança.
 - **Antecipar** problemas antes do alerta disparar fica como evolução, porque depende de padrões de histórico difíceis de provar com dados sintéticos.
 
