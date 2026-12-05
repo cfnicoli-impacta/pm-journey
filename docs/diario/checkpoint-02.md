@@ -17,7 +17,8 @@
 | 2026-12-04 | Síntese das entrevistas contra as hipóteses, com a recomendação de reposicionar a IA | #5 |
 | 2026-12-04 | `.gitignore` bloqueando a pasta de material bruto das entrevistas | #5 |
 | 2026-12-05 | Reposicionamento aplicado ao PRD, ao Lean Canvas, à hipótese e ao roteiro do grill; criação deste diário | #6 |
-| 2026-12-05 | Constitution v1.0.0 do Spec Kit, a partir do rascunho do `docs/workflow.md` e das decisões do POD sobre cobertura, eval e Flow | _(este PR)_ |
+| 2026-12-05 | Constitution v1.0.0 do Spec Kit, a partir do rascunho do `docs/workflow.md` e das decisões do POD sobre cobertura, eval e Flow | #7 |
+| 2026-12-05 | AI Canvas com os blocos do slide 45 da Aula 01 e "onde a IA entra" (slide 18); a ferramenta da StartSe não pôde ser lida automaticamente | _(este PR)_ |
 
 ## 2. Decisões do POD
 
@@ -59,7 +60,7 @@ _(POD: decidir no fechamento do checkpoint)_ Candidato proposto pelo agente:
 - [x] Reposicionamento da IA decidido e aplicado ao PRD, ao Lean Canvas e à hipótese
 - [ ] Perguntas de acompanhamento aos 2 PMs: confiança no diagnóstico e frequência de cada causa
 - [x] Constitution do Spec Kit (v1.0.0)
-- [ ] AI Canvas
+- [x] AI Canvas
 - [ ] MoSCoW formal
 - [ ] Histórias com critérios Dado/Quando/Então (Spec Kit)
 - [ ] PRD v1
