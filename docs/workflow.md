@@ -78,15 +78,8 @@ Os arquivos apontam uns para os outros em vez de copiar conteúdo. Se o Impeccab
 - **Anti-vibecoding:** qualquer membro precisa explicar qualquer trecho de código, de qual história veio e por que foi aceito.
 - **Hooks do Impeccable** não estão instalados de propósito. Avaliar no CP03.
 
-## 5. Constituição: ponto de partida
+## 5. Constituição
 
-> Ainda é um rascunho. Cada princípio deve ser debatido com o grill antes de entrar na constituição pelo `/speckit-constitution` (CP02).
+A constituição foi ratificada em 2026-12-05 (v1.0.0) e está em [`.specify/memory/constitution.md`](../.specify/memory/constitution.md). Ela substitui o rascunho que ficava nesta seção.
 
-1. **Spec antes de código.** A exceção é a trilha de bug.
-2. **Testes primeiro.** Testes Apex e Jest para LWC. Os 75% de cobertura do Salesforce são o mínimo, não a meta: proposta de ≥ 85%, com asserts reais e testes com 200 registros.
-3. **Limites de execução e lote.** Nenhuma consulta SOQL ou gravação DML dentro de loop. Um trigger por objeto, com a lógica numa classe handler.
-4. **Segurança por padrão.** `with sharing` sempre, consultas em `WITH USER_MODE` e verificação de permissão de objeto e campo antes de ler ou gravar. Nenhum segredo no repositório.
-5. **Declarativo antes de código.** Se um Flow resolve bem, não se escreve Apex. Nada de construir o que ainda não é necessário.
-6. **Interface.** Design system definido por ADR (candidato: SLDS) e acessibilidade WCAG AA.
-7. **IA com prova.** Toda funcionalidade de IA tem eval com casos comuns, difíceis e adversariais, rodando no CI.
-8. **Entrega.** Commits pequenos (Conventional Commits), PR revisado pelo outro membro do POD e no máximo 2 PRs abertos.
+Do rascunho, só a regra "declarativo antes de código" (Flow antes de Apex) não entrou, por decisão do POD. Flow ou Apex é decidido caso a caso no plano de cada feature.
