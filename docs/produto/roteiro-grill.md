@@ -17,7 +17,7 @@ Quando um projeto precisa de gente, o **Gerente de Projetos (PM)** abre uma **Re
 - **RR de parceiro:** atendida exclusivamente por um prestador terceirizado, que recebe a RR, aceita ou rejeita, e indica quem vai atender.
 - **RR interna:** atendida exclusivamente por um profissional da própria empresa, alocado diretamente, sem envio a terceiros.
 
-Uma **automação de alocação** processa as RRs e faz o match usando "pools" de prioridade (cliente prioritário, projeto ativo, mesmo projeto, geral). Ela depende de pré-requisitos de configuração: nível (tier) do projeto, taxa de custo do serviço na região etc. Quando a RR exige deslocamento, há também uma **aprovação de viagem** por um gestor.
+Uma **automação de alocação** processa as RRs e faz o match usando "pools" de prioridade (cliente prioritário, projeto ativo, mesmo projeto, geral). Ela depende de pré-requisitos de configuração: nível (tier) do projeto, taxa de custo do serviço na região etc. Quando a RR exige deslocamento, há também uma **aprovação de viagem** por um gestor. ✅ O gestor tem um **prazo de resposta** para aprovar ou recusar; se não responder no prazo, a viagem é **aprovada automaticamente** (confirmado pelo POD em 2026-11-26).
 
 ## 2. Atores
 
@@ -57,9 +57,11 @@ Pronta para alocar ─► Processando ─► Aceita e alocada ─► [Aprovaçã
  tentativa)         N tentativas)
 ```
 
-\* Só quando a RR exige deslocamento do recurso.
+\* Só quando a RR exige deslocamento do recurso. ✅ Essa etapa **não trava indefinidamente**: termina com a aprovação do gestor, com a recusa ou com a aprovação automática ao fim do prazo de resposta.
 
-**Hipótese a validar:** a RR interna nunca é rejeitada; se não houver match, ela fica parada.
+**Hipóteses a validar:**
+- A RR interna nunca é rejeitada; se não houver match, ela fica parada.
+- O que acontece com a RR quando o gestor **recusa** a viagem (outro recurso, outra forma de atendimento ou cancelamento).
 
 ### Situações em que o PM precisa agir
 
@@ -69,7 +71,8 @@ Pronta para alocar ─► Processando ─► Aceita e alocada ─► [Aprovaçã
 | Parceiro não responde (SLA de 48h) | Parceiro | PM: cobrar | Coluna "Days in Status" |
 | Pré-requisito ausente (taxa, tier) | Ambos | PM ou administrador | "Missing Cost Rate", "Automation Blocked" |
 | Sem tentativa de automação | Ambos | PM: revisar configuração | "RR Stale — No Attempt" |
-| Viagem não aprovada | Ambos, se exigir deslocamento | Aprovador, cobrado pelo PM | "Travel Not Approved" |
+| Viagem **recusada** pelo gestor | Ambos, se exigir deslocamento | PM (hipótese: buscar alternativa ou escalar ao RM) | — |
+| Viagem pendente com o **início antes do fim do prazo** de resposta do gestor | Ambos, se exigir deslocamento | PM: cobrar o gestor | "Travel Not Approved". O mock mostrava uma pendência de 6 dias, que não acontece, porque a aprovação automática encerra a etapa |
 | Início próximo sem confirmação | Ambos | PM: escalar ao RM | "Start Date Approaching" |
 
 ## 4. O problema ✅
@@ -81,6 +84,8 @@ As cinco dores foram confirmadas pelo POD:
 3. **Automação falha em silêncio:** RRs ficam paradas por falta de pré-requisito, sem ninguém avisado.
 4. **Cobrança manual:** o PM persegue parceiros e aprovadores.
 5. **Risco de começar o projeto sem recurso**, com impacto no cliente e em receita.
+
+> **Atualização (2026-11-26):** com a aprovação automática ao fim do prazo do gestor, as "viagens pendentes" (dor 2) e a cobrança de aprovadores (dor 4) ficam restritas a dois casos: a **recusa** da viagem e a pendência quando o **início é antes do fim do prazo**. As RRs de parceiro já estão fora do MVP (2026-11-25).
 
 **Como é feito hoje:** com **relatórios e ações manuais**. O PM consulta os dados em telas separadas, junta as informações e **deduz** qual ação tomar.
 
@@ -138,7 +143,7 @@ Tirando a IA, F1 a F5 continuam resolvendo boa parte da dor, porque os alertas s
 - **Pacote de PSA:** é um pacote gerenciado e licenciado, que **não estará disponível** numa org de desenvolvimento ou scratch org. ✅ **Direção definida pelo POD:** recriar os objetos necessários por engenharia reversa da **documentação pública** do fornecedor do PSA, no momento da Construction (checkpoint 04). Ao executar, valem estas regras, a registrar num ADR:
   - usar só a documentação pública, nunca metadados ou dados de uma org da empresa (AGENTS.md, seção 1);
   - usar nomes próprios, sem copiar o namespace nem os nomes de API do pacote, porque o repositório é público e o modelo é nosso;
-  - recriar só o subconjunto que o MVP usa (RR, recurso, parceiro, atribuição, taxa), não o pacote inteiro;
+  - recriar só o subconjunto que o MVP usa (RR, recurso, atribuição, taxa), não o pacote inteiro;
   - se for útil manter o mapeamento "nosso objeto ↔ objeto do PSA" para uma futura adoção na empresa, ele fica **fora** deste repositório.
 - **Confidencialidade:** nada de nomes, códigos, regras de negócio ou números reais. Termos e siglas internas foram substituídos por equivalentes genéricos.
 - **Ritmo:** POD de 2 pessoas; o escopo do MVP precisa caber nisso.
@@ -151,6 +156,7 @@ Tirando a IA, F1 a F5 continuam resolvendo boa parte da dor, porque os alertas s
 |---|---|
 | Persona principal | PM (o RM é complemento) |
 | Tipos de RR | Parceiro e interna, exclusivos, com ciclos diferentes |
+| Escopo do MVP (2026-11-25) | **Só RRs internas.** O processo de RRs de parceiro ainda não está totalmente implementado na operação e fica como evolução futura ([PRD](prd.md#fora-de-escopo)) |
 | Dores | As 5 da seção 4 |
 | Como é hoje | Relatórios, telas separadas e dedução manual |
 | Papel da IA | Próxima melhor ação |

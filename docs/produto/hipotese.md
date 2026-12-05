@@ -4,7 +4,7 @@
 > **Status:** a validar. As linhas de base vêm das entrevistas com PMs no checkpoint 02.
 
 > **Acreditamos que** uma tela única com a próxima melhor ação gerada por IA, que prioriza as RRs em risco e explica o motivo de cada recomendação,
-> **para** Gerentes de Projetos (PM) e Gerentes de Recursos (RM) que acompanham RRs de parceiros e internas,
+> **para** Gerentes de Projetos (PM) e Gerentes de Recursos (RM) que acompanham RRs internas,
 > **vai gerar** menos esforço e reação mais rápida para destravar RRs antes da data de início.
 > **Saberemos que é verdade quando** o número de cliques para identificar e executar a ação necessária cair de 10 a 12 para 2 a 3, e o tempo de reação diminuir em relação à linha de base das entrevistas.
 

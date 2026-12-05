@@ -26,17 +26,19 @@ Decisão P8 do grill. O MoSCoW formal é feito no checkpoint 02.
 | ID | Prioridade | Requisito | Origem no mock |
 |---|---|---|---|
 | RF1 | **Must** | **Visão inicial unificada:** uma única tela reúne os indicadores da carteira (abertas, paradas, aguardando confirmação, começam na semana) e a lista de RRs, sem o PM precisar abrir outras telas ou relatórios | F1 + F2 |
-| RF2 | **Must** | **Lista de RRs da carteira** com filtro por tipo (parceiro ou interna) e indicação de risco | F2 |
+| RF2 | **Must** | **Lista de RRs internas da carteira** com indicação de risco e filtro por situação (paradas, prontas para alocar, aguardando viagem) | F2 |
 | RF3 | **Must** | **Próxima melhor ação (IA):** para cada RR em risco, a IA recomenda a ação, ordena as RRs por risco combinado e explica o motivo em linguagem natural | F6 |
-| RF4 | **Must** | **Ações diretas na tela:** realocar, escalar ao RM e resolver pré-requisito, a partir da própria visão. Quando a ação recomendada é **cobrar** o parceiro ou o aprovador, o PM faz a cobrança pelos próprios canais e a registra na tela com um clique, para alimentar o tempo de reação | F5 |
+| RF4 | **Must** | **Ações diretas na tela:** escalar ao RM e resolver pré-requisito, a partir da própria visão. Quando a ação recomendada é **cobrar** o aprovador, o PM faz a cobrança pelos próprios canais e a registra na tela com um clique, para alimentar o tempo de reação | F5 |
 | RF5 | **Must** | **A IA só recomenda** (P2). Ela nunca executa ações. O PM executa a ação por um caminho determinístico que não passa pela IA | — |
-| RF6 | Should | Lista "aguardando confirmação" com SLA do parceiro e dias até o início | F3 |
+| RF6 | Should | Lista "aguardando confirmação": RRs alocadas que esperam aprovação de viagem, com tempo no status e dias até o início. Como a etapa termina sozinha ao fim do prazo do gestor, a prioridade deste item deve ser revista no MoSCoW do checkpoint 02 | F3 |
 | RF7 | Could | Alocadas recentemente, atividade recente e atualização automática | F4, F7, F8 |
 | RF8 | Should | **Visão do RM:** a mesma visão, filtrada pelas escalações recebidas e pelas RRs internas que ele aloca | — |
 
 **Persona do MVP (P9):** o MVP é desenhado para o **PM**. O RM aparece como destino de escalação (RF4) e vira usuário na RF8. A hipótese é validada primeiro com o PM.
 
-Os dois tipos de RR (parceiro e interna) entram no MVP, porque a diferença entre os ciclos é um dos sinais que a IA combina.
+**Escopo do MVP: só RRs internas** (decisão do POD, 2026-11-25). O processo de RRs de parceiro ainda não está totalmente implementado na operação, então não há como validá-lo com os PMs nem medir o ganho. Ele fica como evolução futura. Os sinais que a IA combina passam a ser: dias até o início, tempo parado no status, tentativas da automação, viagem e pré-requisitos (taxa e tier).
+
+**Aprovação de viagem** (confirmado pelo POD em 2026-11-26): o gestor tem um prazo de resposta e, sem resposta, a viagem é aprovada automaticamente. Por isso, o sinal de viagem só indica risco em dois casos: **viagem recusada**, ou **pendente com o início antes do fim do prazo**.
 
 ## 4. Requisitos não funcionais
 
@@ -55,8 +57,8 @@ Decisão P11 do grill.
 ## 5. Critérios de aceite
 
 - **Ação em até 3 cliques:** dado que o PM abriu a tela do produto, quando ele escolhe a ação recomendada para uma RR em risco, então a ação é concluída em no máximo 3 cliques, contados a partir da tela inicial.
-- **Visão unificada (RF1):** dado que o PM tem RRs de parceiro e internas em vários estados, quando ele abre o produto, então vê os indicadores e a lista de todas as suas RRs numa única tela, sem navegar para outra.
-- **Recomendação explicada (RF3):** dado que uma RR está em risco, quando a visão é carregada, então ela aparece com uma ação recomendada e uma justificativa em texto que cita ao menos um sinal concreto (por exemplo, dias até o início ou rejeição do parceiro).
+- **Visão unificada (RF1):** dado que o PM tem RRs internas em vários estados, quando ele abre o produto, então vê os indicadores e a lista de todas as suas RRs numa única tela, sem navegar para outra.
+- **Recomendação explicada (RF3):** dado que uma RR está em risco, quando a visão é carregada, então ela aparece com uma ação recomendada e uma justificativa em texto que cita ao menos um sinal concreto (por exemplo, dias até o início ou número de tentativas da automação).
 - **Ordem por risco (RF3):** dado que a carteira tem RRs com sinais diferentes, quando a IA as prioriza, então a ordem coincide com a de um PM experiente em pelo menos a taxa definida no eval (checkpoint 05).
 - **IA não executa (RF5):** dado um pedido ou um dado que tente levar a IA a executar uma ação, quando ela responde, então nenhuma alteração é feita em registros.
 
@@ -79,6 +81,7 @@ Decisão P10 do grill.
 | Fora do MVP | Motivo | Situação |
 |---|---|---|
 | Gestão completa do projeto (marcos, horas, faturamento) | Não é a dor; a solução de PSA já faz | Fora |
+| **RRs de parceiro** (envio, aceite ou rejeição, SLA) | O processo ainda não está totalmente implementado na operação (2026-11-25) | Evolução futura |
 | Portal do parceiro | O parceiro não é persona do MVP | Fora |
 | O fluxo de aprovação de viagem em si | O MVP só acompanha | Fora |
 | Integração com sistemas reais da empresa | Confidencialidade; o MVP usa dados sintéticos | Fora |
@@ -91,7 +94,8 @@ Decisão P10 do grill.
 
 | Evolução | Por que não agora | Condição para entrar |
 |---|---|---|
-| **IA executa a ação, com aprovação do PM** (ex.: reenviar a RR a outro parceiro, cobrar o aprovador) | Recomendar já testa a hipótese de valor; executar aumenta o risco nos casos adversariais e a complexidade de permissões | Eval com taxa de acerto alta e estável, e uma decisão registrada em ADR |
+| **RRs de parceiro** na mesma visão, com sinais próprios (histórico de rejeição do parceiro, SLA de resposta) | O processo ainda não está totalmente implementado na operação | Processo implementado e validado com os PMs numa nova rodada de entrevistas |
+| **IA executa a ação, com aprovação do PM** (ex.: cobrar o aprovador, escalar ao RM) | Recomendar já testa a hipótese de valor; executar aumenta o risco nos casos adversariais e a complexidade de permissões | Eval com taxa de acerto alta e estável, e uma decisão registrada em ADR |
 | **Envio da cobrança pelo produto** (e-mail ou chat) | Hoje o PM cobra pelos próprios canais; integrar exige serviço externo | Uso do MVP mostrar que a cobrança é a ação mais frequente, e um ADR para o serviço externo |
 | **IA antecipa problemas** antes do alerta disparar | Depende de padrões de histórico difíceis de provar com dados sintéticos | Histórico (sintético ou anonimizado) suficiente para avaliar no eval |
 
