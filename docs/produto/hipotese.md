@@ -16,7 +16,7 @@
 | Solução: só recomendar | P2: o PM executa, a IA não | [PRD](prd.md#3-requisitos-funcionais) |
 | Métricas | P3, mantida: cliques (principal); tempo da falha até a ação (complementar) | [PRD](prd.md#6-métricas-de-sucesso) |
 
-**Ordem de validação (P9):** primeiro com o PM, persona do MVP; depois com o RM, quando a visão do RM (RF8 do PRD) for construída.
+**Ordem de validação (P9):** primeiro com o PM, persona do MVP; o RM fica para depois do MVP, porque a visão do RM (RF8 do PRD) ficou como Won't.
 
 ## Como invalidar
 

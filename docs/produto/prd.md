@@ -18,11 +18,11 @@ Hoje o PM percebe a falha na hora, mas não sabe a causa. As causas possíveis s
 | Persona | Dores | Necessidade |
 |---|---|---|
 | Gerente de Projetos (PM), persona principal | As dores do [Lean Canvas](lean-canvas.md#1-problema) | Saber por que a alocação falhou e o que fazer, sem depender de outra pessoa |
-| Gerente de Recursos (RM), usuário secundário (Should no MVP) | Recebe RRs para alocação manual que poderiam ter sido resolvidas pelo PM | Receber só o que precisa de alocação manual, com contexto |
+| Gerente de Recursos (RM), usuário secundário (fora do MVP, RF8 Won't) | Recebe RRs para alocação manual que poderiam ter sido resolvidas pelo PM | Receber só o que precisa de alocação manual, com contexto |
 
 ## 3. Requisitos funcionais
 
-Decisão P8 do grill, revista com as entrevistas. Os IDs foram mantidos para não quebrar referências. O MoSCoW formal é feito no checkpoint 02.
+Decisão P8 do grill, revista com as entrevistas. Os IDs foram mantidos para não quebrar referências. Prioridades conforme o [MoSCoW](moscow.md).
 
 | ID | Prioridade | Requisito | Origem |
 |---|---|---|---|
@@ -33,10 +33,13 @@ Decisão P8 do grill, revista com as entrevistas. Os IDs foram mantidos para nã
 | RF5 | **Must** | **A IA só recomenda** (P2). Ela nunca executa ações. O PM executa a ação por um caminho determinístico que não passa pela IA | P2 do grill |
 | RF6 | Could | Lista "aguardando aprovação de viagem": RRs alocadas que esperam a aprovação, com dias até o início. O sinal de viagem só indica risco na **recusa** ou quando o **início é antes do fim do prazo** do gestor | Mock F3; rebaixado pelo POD em 2026-12-05 |
 | RF7 | Could | Alocadas recentemente, atividade recente e atualização automática | Mock F4, F7, F8 |
-| RF8 | Should | **Visão do RM:** as RRs escaladas para alocação manual, com o diagnóstico que o PM já recebeu | — |
+| RF8 | Won't | **Visão do RM:** as RRs escaladas para alocação manual, com o diagnóstico que o PM já recebeu. Fora do MVP por decisão do POD (2026-12-05) | — |
 | RF9 | Should | **Falha geral:** quando várias RRs da carteira falham com o mesmo padrão no mesmo período, a IA as agrupa, indica provável falha da plataforma e recomenda **um chamado único** | Entrevistas 01 e 02 |
+| RF10 | **Must** | **Simulador da automação de alocação:** serviço determinístico que tenta alocar a RR, checando pré-requisitos do projeto, skills, agenda e horário, e grava cada tentativa com a mensagem de erro | Decisão do POD (2026-12-05); o MVP usa dados sintéticos e não tem automação real |
 
-**Persona do MVP (P9):** o MVP é desenhado para o **PM**. O RM aparece como destino de escalação (RF4) e vira usuário na RF8.
+O MoSCoW completo, com os Won't e a ordem das histórias, está em [moscow.md](moscow.md).
+
+**Persona do MVP (P9):** o MVP é desenhado só para o **PM**. O RM aparece como destino de escalação (RF4) e recebe a RR com o diagnóstico anexado, pelas telas padrão; a visão própria do RM (RF8) ficou fora do MVP.
 
 **Escopo do MVP: só RRs internas** (decisão do POD, 2026-11-25). O processo de RRs de parceiro ainda não está totalmente implementado na operação e fica como evolução futura.
 
