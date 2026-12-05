@@ -1,0 +1,63 @@
+# Diário agêntico: checkpoint 02 (Discovery e PRD)
+
+**Período:** a partir de 2026-11-25
+**Fase AI-DLC:** Inception
+**Entrega mínima:** evidências de discovery, AI Canvas, MoSCoW, histórias com critérios Dado/Quando/Então e PRD v1
+
+> Este diário registra o que o agente fez, onde errou e onde o POD interveio. Cada membro completa as seções marcadas com _(POD)_ com o que viveu. O agente não inventa intervenções nem motivos.
+
+## 1. O que o agente fez
+
+| Data | Entrega | PR |
+|---|---|---|
+| 2026-11-25 | Escopo do MVP restrito às RRs internas no PRD, no Lean Canvas, na hipótese e no roteiro do grill | #5 |
+| 2026-11-26 | Regra da aprovação automática da viagem ao fim do prazo do gestor registrada nos artefatos de produto | #5 |
+| 2026-11-26 | Roteiro de entrevista com PMs (ao vivo) e versão assíncrona para chat, com cenários sintéticos | #5 |
+| 2026-12-04 | Leitura das respostas das entrevistas, recebidas como fotos, e registro anonimizado de cada uma; as fotos foram apagadas sem entrar no histórico | #5 |
+| 2026-12-04 | Síntese das entrevistas contra as hipóteses, com a recomendação de reposicionar a IA | #5 |
+| 2026-12-04 | `.gitignore` bloqueando a pasta de material bruto das entrevistas | #5 |
+| 2026-12-05 | Reposicionamento aplicado ao PRD, ao Lean Canvas, à hipótese e ao roteiro do grill; criação deste diário | _(este PR)_ |
+
+## 2. Decisões do POD
+
+| Data | Decisão | Onde está registrada |
+|---|---|---|
+| 2026-11-25 | MVP só com **RRs internas**; RRs de parceiro viram evolução futura, porque o processo ainda não está totalmente implementado | [PRD](../produto/prd.md#3-requisitos-funcionais) |
+| 2026-11-26 | Aprovação de viagem: sem resposta do gestor no prazo, a viagem é aprovada automaticamente | [PRD](../produto/prd.md#3-requisitos-funcionais), [roteiro do grill](../produto/roteiro-grill.md) |
+| 2026-12-04 | Termos das entrevistas confirmados para o repositório público; "falhas depois de atualizações da plataforma" generalizado para "falha da própria plataforma" | [Registros das entrevistas](../produto/discovery/) |
+| 2026-12-05 | **IA reposicionada:** de priorizar a carteira para **diagnosticar por que a alocação automática falhou** e recomendar a próxima ação. Seguiu a recomendação do agente | [PRD](../produto/prd.md#1-visão-e-objetivo), [síntese](../produto/discovery/sintese-entrevistas.md) |
+
+## 3. Onde o agente errou
+
+| Erro | Como foi percebido | O que mudou |
+|---|---|---|
+| O agente tratava a viagem **pendente** como risco nos artefatos e no mock, sem saber da aprovação automática ao fim do prazo. | A Nicoli explicou a regra (2026-11-26), e o entrevistado 01 confirmou depois, no cenário C. | O sinal de viagem passou a indicar risco só na recusa ou com o início antes do fim do prazo. |
+| O cenário C1 do roteiro ("pendente; não se sabe quando foi a última tentativa") estava mal definido. | O entrevistado 01 respondeu "pendente de quê?". | Os cenários do eval devem trazer o estado exato da tentativa da automação. |
+| As dores do checkpoint 01 foram escritas a partir da visão do POD sobre o processo, e o agente não marcou com força suficiente que eram hipóteses: três delas não se confirmaram nas entrevistas. | Síntese das entrevistas (2026-12-04). | Problema reescrito com base nas entrevistas; as dores antigas ficam como registro histórico no roteiro do grill. |
+
+## 4. Onde o POD interveio
+
+| Intervenção | Motivo | Resultado |
+|---|---|---|
+| Entrevistas **assíncronas**, com as respostas trazidas em **fotos** | Não transferir dados diretamente de um ativo da empresa | Nenhum texto original entrou no repositório; o agente registrou só a versão anonimizada |
+| O POD ajustou o texto de 3 cenários ao enviar (A1, B2 e C3) | _(POD: completar o motivo)_ | Os registros indicam a versão enviada |
+| **Cliques mantidos como métrica principal**; o agente tinha recomendado trocar por "tempo da falha até a ação correta", porque as entrevistas não trouxeram dado de cliques | _(POD: completar o motivo)_ | Cliques continuam como principal, com a linha de base a mapear no teste do protótipo (checkpoint 03). O tempo da falha até a ação virou a métrica complementar, no lugar do tempo de reação |
+| **RF6 (acompanhamento da viagem) rebaixado para Could**; o agente tinha recomendado Won't no MVP | _(POD: completar o motivo)_ | RF6 fica como Could no PRD |
+
+## 5. Aprendizados que vão para o AGENTS.md
+
+_(POD: decidir no fechamento do checkpoint)_ Candidato proposto pelo agente:
+
+- **Toda dor declarada pelo POD é hipótese até ter evidência de usuário.** O agente marca a origem de cada dor (POD ou entrevista) nos artefatos de produto.
+
+## 6. Pendências do checkpoint
+
+- [x] Evidências de discovery: [2 entrevistas](../produto/discovery/) e [síntese](../produto/discovery/sintese-entrevistas.md)
+- [x] Reposicionamento da IA decidido e aplicado ao PRD, ao Lean Canvas e à hipótese
+- [ ] Perguntas de acompanhamento aos 2 PMs: confiança no diagnóstico e frequência de cada causa
+- [ ] Constitution do Spec Kit
+- [ ] AI Canvas
+- [ ] MoSCoW formal
+- [ ] Histórias com critérios Dado/Quando/Então (Spec Kit)
+- [ ] PRD v1
+- [ ] Tag `checkpoint-02`

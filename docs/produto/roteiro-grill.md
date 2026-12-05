@@ -87,6 +87,8 @@ As cinco dores foram confirmadas pelo POD:
 
 > **Atualização (2026-11-26):** com a aprovação automática ao fim do prazo do gestor, as "viagens pendentes" (dor 2) e a cobrança de aprovadores (dor 4) ficam restritas a dois casos: a **recusa** da viagem e a pendência quando o **início é antes do fim do prazo**. As RRs de parceiro já estão fora do MVP (2026-11-25).
 
+> **Reposicionamento (2026-12-05):** as entrevistas com PMs não confirmaram as dores 2, 4 e 5, e reformularam a dor 3: a falha da alocação automática não é silenciosa, é **opaca**. O problema central passou a ser **diagnosticar por que a alocação falhou**, e a IA passou a fazer esse diagnóstico. Esta seção fica como registro do checkpoint 01; a versão atual está no [Lean Canvas](lean-canvas.md#1-problema) e na [síntese das entrevistas](discovery/sintese-entrevistas.md).
+
 **Como é feito hoje:** com **relatórios e ações manuais**. O PM consulta os dados em telas separadas, junta as informações e **deduz** qual ação tomar.
 
 ### Evidências
@@ -121,6 +123,8 @@ A operação é grande e não há números precisos disponíveis, nem podemos us
 ## 6. A IA do produto: próxima melhor ação ✅
 
 O POD escolheu a **próxima melhor ação**: a IA olha a carteira de RRs do PM e diz **o que fazer agora, em que ordem e por quê**. É uma IA "no fluxo": age onde o PM já está.
+
+> **Reposicionamento (2026-12-05):** a IA deixou de priorizar a carteira e passou a **diagnosticar a causa da falha da alocação automática** e recomendar a próxima ação. Ver o [PRD](prd.md#1-visão-e-objetivo).
 
 ### O que ainda precisa ser provado no grill
 
