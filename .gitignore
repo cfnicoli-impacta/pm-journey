@@ -50,3 +50,6 @@ $RECYCLE.BIN/
 # Course materials
 *.pdf
 !docs/pitch/pitch.pdf
+
+# Raw interview material (never committed; only anonymized records go to docs/produto/discovery)
+docs/entrevistas/
