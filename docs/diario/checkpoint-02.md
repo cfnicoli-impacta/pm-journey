@@ -16,7 +16,8 @@
 | 2026-12-04 | Leitura das respostas das entrevistas, recebidas como fotos, e registro anonimizado de cada uma; as fotos foram apagadas sem entrar no histórico | #5 |
 | 2026-12-04 | Síntese das entrevistas contra as hipóteses, com a recomendação de reposicionar a IA | #5 |
 | 2026-12-04 | `.gitignore` bloqueando a pasta de material bruto das entrevistas | #5 |
-| 2026-12-05 | Reposicionamento aplicado ao PRD, ao Lean Canvas, à hipótese e ao roteiro do grill; criação deste diário | _(este PR)_ |
+| 2026-12-05 | Reposicionamento aplicado ao PRD, ao Lean Canvas, à hipótese e ao roteiro do grill; criação deste diário | #6 |
+| 2026-12-05 | Constitution v1.0.0 do Spec Kit, a partir do rascunho do `docs/workflow.md` e das decisões do POD sobre cobertura, eval e Flow | _(este PR)_ |
 
 ## 2. Decisões do POD
 
@@ -26,6 +27,7 @@
 | 2026-11-26 | Aprovação de viagem: sem resposta do gestor no prazo, a viagem é aprovada automaticamente | [PRD](../produto/prd.md#3-requisitos-funcionais), [roteiro do grill](../produto/roteiro-grill.md) |
 | 2026-12-04 | Termos das entrevistas confirmados para o repositório público; "falhas depois de atualizações da plataforma" generalizado para "falha da própria plataforma" | [Registros das entrevistas](../produto/discovery/) |
 | 2026-12-05 | **IA reposicionada:** de priorizar a carteira para **diagnosticar por que a alocação automática falhou** e recomendar a próxima ação. Seguiu a recomendação do agente | [PRD](../produto/prd.md#1-visão-e-objetivo), [síntese](../produto/discovery/sintese-entrevistas.md) |
+| 2026-12-05 | Constitution: cobertura mínima de 85% nos testes Apex; 100% dos casos adversariais do eval bloqueiam o merge, e a taxa dos casos comuns e difíceis fica para o checkpoint 05. Seguiu a recomendação do agente | [Constitution](../../.specify/memory/constitution.md) |
 
 ## 3. Onde o agente errou
 
@@ -43,6 +45,7 @@
 | O POD ajustou o texto de 3 cenários ao enviar (A1, B2 e C3) | _(POD: completar o motivo)_ | Os registros indicam a versão enviada |
 | **Cliques mantidos como métrica principal**; o agente tinha recomendado trocar por "tempo da falha até a ação correta", porque as entrevistas não trouxeram dado de cliques | _(POD: completar o motivo)_ | Cliques continuam como principal, com a linha de base a mapear no teste do protótipo (checkpoint 03). O tempo da falha até a ação virou a métrica complementar, no lugar do tempo de reação |
 | **RF6 (acompanhamento da viagem) rebaixado para Could**; o agente tinha recomendado Won't no MVP | _(POD: completar o motivo)_ | RF6 fica como Could no PRD |
+| Regra **"declarativo antes de código"** (Flow antes de Apex) **removida** da constitution; o agente tinha recomendado mantê-la como recomendação (SHOULD) | _(POD: completar o motivo)_ | Flow ou Apex é decidido caso a caso no plano de cada feature |
 
 ## 5. Aprendizados que vão para o AGENTS.md
 
@@ -55,7 +58,7 @@ _(POD: decidir no fechamento do checkpoint)_ Candidato proposto pelo agente:
 - [x] Evidências de discovery: [2 entrevistas](../produto/discovery/) e [síntese](../produto/discovery/sintese-entrevistas.md)
 - [x] Reposicionamento da IA decidido e aplicado ao PRD, ao Lean Canvas e à hipótese
 - [ ] Perguntas de acompanhamento aos 2 PMs: confiança no diagnóstico e frequência de cada causa
-- [ ] Constitution do Spec Kit
+- [x] Constitution do Spec Kit (v1.0.0)
 - [ ] AI Canvas
 - [ ] MoSCoW formal
 - [ ] Histórias com critérios Dado/Quando/Então (Spec Kit)
