@@ -1,44 +1,55 @@
-# PRD (esqueleto, checkpoint 01)
+# PRD (esqueleto, checkpoint 01; reposicionado no checkpoint 02)
 
 > **Status:** esqueleto com os 6 pilares. Evolui para o PRD v1 no checkpoint 02.
-> **Origem:** grill do problema do checkpoint 01 (P1 a P11) e [roteiro](roteiro-grill.md).
+> **Origem:** grill do problema do checkpoint 01 (P1 a P11), [roteiro](roteiro-grill.md) e [síntese das entrevistas](discovery/sintese-entrevistas.md).
+> **Reposicionamento (decisão do POD, 2026-12-05):** as entrevistas mostraram que a dor central é **diagnosticar por que a alocação automática falhou**, e não priorizar a carteira. A IA passa a diagnosticar a falha e recomendar a próxima ação.
 > **Confidencialidade:** descrição genérica de mercado (AGENTS.md, seção 1).
 
 ## 1. Visão e objetivo
 
-**PM Journey: a próxima ação certa para cada requisição de recurso, explicada pela IA e a até 3 cliques.**
+**PM Journey: a causa provável e a próxima ação certa para cada RR que a alocação automática não conseguiu alocar, explicadas pela IA e a até 3 cliques.**
 
-**Objetivo:** reduzir o esforço do PM e do RM para manter as RRs no caminho até a data de início, de 10 a 12 cliques para 2 a 3 por ação.
+**Objetivo:** reduzir o esforço do PM para entender e resolver uma falha de alocação, de 10 a 12 cliques para 2 a 3 por ação, com menos dependência de um ponto de apoio, de chamados para TI e da alocação manual pelo RM.
 
-O produto dá ao PM uma **próxima melhor ação**: a IA olha a carteira de RRs e diz o que fazer agora, em que ordem e por quê. Ela combina sinais numa prioridade única de risco e justifica cada ação em linguagem natural (decisão P1 do grill).
+Hoje o PM percebe a falha na hora, mas não sabe a causa. As causas possíveis são várias e parecidas por fora: erro na criação da RR, skills desatualizados dos recursos, falta de agenda nas datas, pré-requisito do projeto que o PM não consegue corrigir, tentativa fora do horário em que a automação roda, ou falha da própria plataforma. A IA cruza esses sinais, diz a causa mais provável, mostra a evidência e recomenda a ação.
 
 ## 2. Público-alvo
 
 | Persona | Dores | Necessidade |
 |---|---|---|
-| Gerente de Projetos (PM), persona principal | As 5 dores do [Lean Canvas](lean-canvas.md#1-problema) | Saber quais RRs estão em risco e o que fazer primeiro |
-| Gerente de Recursos (RM), usuário secundário (Should no MVP) | Recebe escalações tardias e também navega por várias telas para gerenciar RRs e recursos | Ser acionado cedo e com contexto |
+| Gerente de Projetos (PM), persona principal | As dores do [Lean Canvas](lean-canvas.md#1-problema) | Saber por que a alocação falhou e o que fazer, sem depender de outra pessoa |
+| Gerente de Recursos (RM), usuário secundário (Should no MVP) | Recebe RRs para alocação manual que poderiam ter sido resolvidas pelo PM | Receber só o que precisa de alocação manual, com contexto |
 
 ## 3. Requisitos funcionais
 
-Decisão P8 do grill. O MoSCoW formal é feito no checkpoint 02.
+Decisão P8 do grill, revista com as entrevistas. Os IDs foram mantidos para não quebrar referências. O MoSCoW formal é feito no checkpoint 02.
 
-| ID | Prioridade | Requisito | Origem no mock |
+| ID | Prioridade | Requisito | Origem |
 |---|---|---|---|
-| RF1 | **Must** | **Visão inicial unificada:** uma única tela reúne os indicadores da carteira (abertas, paradas, aguardando confirmação, começam na semana) e a lista de RRs, sem o PM precisar abrir outras telas ou relatórios | F1 + F2 |
-| RF2 | **Must** | **Lista de RRs internas da carteira** com indicação de risco e filtro por situação (paradas, prontas para alocar, aguardando viagem) | F2 |
-| RF3 | **Must** | **Próxima melhor ação (IA):** para cada RR em risco, a IA recomenda a ação, ordena as RRs por risco combinado e explica o motivo em linguagem natural | F6 |
-| RF4 | **Must** | **Ações diretas na tela:** escalar ao RM e resolver pré-requisito, a partir da própria visão. Quando a ação recomendada é **cobrar** o aprovador, o PM faz a cobrança pelos próprios canais e a registra na tela com um clique, para alimentar o tempo de reação | F5 |
-| RF5 | **Must** | **A IA só recomenda** (P2). Ela nunca executa ações. O PM executa a ação por um caminho determinístico que não passa pela IA | — |
-| RF6 | Should | Lista "aguardando confirmação": RRs alocadas que esperam aprovação de viagem, com tempo no status e dias até o início. Como a etapa termina sozinha ao fim do prazo do gestor, a prioridade deste item deve ser revista no MoSCoW do checkpoint 02 | F3 |
-| RF7 | Could | Alocadas recentemente, atividade recente e atualização automática | F4, F7, F8 |
-| RF8 | Should | **Visão do RM:** a mesma visão, filtrada pelas escalações recebidas e pelas RRs internas que ele aloca | — |
+| RF1 | **Must** | **Visão inicial unificada por PM:** uma única tela reúne os indicadores da carteira (alocadas, com falha, não tentadas, começam na semana) e a lista de RRs de **todos os projetos do PM**, sem abrir cada projeto | P8 do grill; entrevista 01 ("consolidado por PM, e não por projeto") |
+| RF2 | **Must** | **Lista de RRs internas da carteira** com o estado da alocação automática (alocada, falhou, não tentada, bloqueada por pré-requisito) e filtro por estado | Mock F2; entrevistas |
+| RF3 | **Must** | **Diagnóstico da falha (IA):** para cada RR cuja alocação falhou ou não rodou, a IA indica a **causa provável**, os sinais que a sustentam e a **ação recomendada**, em linguagem natural | Entrevistas 01 e 02 |
+| RF4 | **Must** | **Ações diretas na tela:** corrigir a RR, trocar as datas e tentar de novo, escalar ao RM para alocação manual, ou **preparar o chamado para TI** com a evidência pronta para o PM copiar. O PM abre o chamado pelos próprios canais | Entrevistas 01 e 02 |
+| RF5 | **Must** | **A IA só recomenda** (P2). Ela nunca executa ações. O PM executa a ação por um caminho determinístico que não passa pela IA | P2 do grill |
+| RF6 | Could | Lista "aguardando aprovação de viagem": RRs alocadas que esperam a aprovação, com dias até o início. O sinal de viagem só indica risco na **recusa** ou quando o **início é antes do fim do prazo** do gestor | Mock F3; rebaixado pelo POD em 2026-12-05 |
+| RF7 | Could | Alocadas recentemente, atividade recente e atualização automática | Mock F4, F7, F8 |
+| RF8 | Should | **Visão do RM:** as RRs escaladas para alocação manual, com o diagnóstico que o PM já recebeu | — |
+| RF9 | Should | **Falha geral:** quando várias RRs da carteira falham com o mesmo padrão no mesmo período, a IA as agrupa, indica provável falha da plataforma e recomenda **um chamado único** | Entrevistas 01 e 02 |
 
-**Persona do MVP (P9):** o MVP é desenhado para o **PM**. O RM aparece como destino de escalação (RF4) e vira usuário na RF8. A hipótese é validada primeiro com o PM.
+**Persona do MVP (P9):** o MVP é desenhado para o **PM**. O RM aparece como destino de escalação (RF4) e vira usuário na RF8.
 
-**Escopo do MVP: só RRs internas** (decisão do POD, 2026-11-25). O processo de RRs de parceiro ainda não está totalmente implementado na operação, então não há como validá-lo com os PMs nem medir o ganho. Ele fica como evolução futura. Os sinais que a IA combina passam a ser: dias até o início, tempo parado no status, tentativas da automação, viagem e pré-requisitos (taxa e tier).
+**Escopo do MVP: só RRs internas** (decisão do POD, 2026-11-25). O processo de RRs de parceiro ainda não está totalmente implementado na operação e fica como evolução futura.
 
-**Aprovação de viagem** (confirmado pelo POD em 2026-11-26): o gestor tem um prazo de resposta e, sem resposta, a viagem é aprovada automaticamente. Por isso, o sinal de viagem só indica risco em dois casos: **viagem recusada**, ou **pendente com o início antes do fim do prazo**.
+**Sinais que a IA usa no diagnóstico:**
+- estado e histórico das tentativas da automação, com a mensagem de erro;
+- campos da RR (papel, skills pedidos, datas, região);
+- pré-requisitos do projeto (tier, taxa de custo na região);
+- skills e agenda dos recursos compatíveis;
+- horário da tentativa;
+- outras RRs da carteira com falha no mesmo período;
+- dias até o início.
+
+**Limite do RF9:** o PM só vê a própria carteira (RNF3), então a IA só detecta uma falha geral quando ela aparece em mais de uma RR do mesmo PM. Detectar a falha entre carteiras de PMs diferentes fica como evolução futura.
 
 ## 4. Requisitos não funcionais
 
@@ -46,33 +57,34 @@ Decisão P11 do grill.
 
 | ID | Categoria | Requisito |
 |---|---|---|
-| RNF1 | **Desempenho** | A visão completa, incluindo as recomendações da IA, fica disponível em até **10 s** para uma carteira de até 200 RRs. Os dados aparecem assim que carregam, sem esperar a IA |
-| RNF2 | **Resiliência** | Se a IA falhar ou passar do tempo, a visão continua funcionando, com as RRs em risco ordenadas por regra simples (dias até o início) |
+| RNF1 | **Desempenho** | A visão completa, incluindo os diagnósticos da IA, fica disponível em até **10 s** para uma carteira de até 200 RRs. Os dados aparecem assim que carregam, sem esperar a IA |
+| RNF2 | **Resiliência** | Se a IA falhar ou passar do tempo, a visão continua funcionando: as RRs com falha aparecem com a mensagem de erro original, ordenadas por dias até o início |
 | RNF3 | **Segurança** | Acesso por permission set; Apex `with sharing` e consultas em `USER_MODE`; o PM vê só a própria carteira |
-| RNF4 | **LGPD e privacidade** | A IA recebe só os campos necessários para recomendar, sem dados pessoais desnecessários; o MVP usa apenas dados sintéticos |
-| RNF5 | **Custo da IA** | A recomendação é recalculada só quando uma RR muda, não a cada abertura da tela |
+| RNF4 | **LGPD e privacidade** | A IA recebe só os campos necessários para diagnosticar, sem dados pessoais desnecessários; o MVP usa apenas dados sintéticos |
+| RNF5 | **Custo da IA** | O diagnóstico é recalculado só quando uma RR muda ou uma tentativa da automação termina, não a cada abertura da tela |
 | RNF6 | **Acessibilidade** | WCAG AA |
-| RNF7 | **Observabilidade** | Cliques por ação e tempo de reação instrumentados no MVP |
+| RNF7 | **Observabilidade** | Cliques por ação e tempo da falha até a ação instrumentados no MVP |
 
 ## 5. Critérios de aceite
 
-- **Ação em até 3 cliques:** dado que o PM abriu a tela do produto, quando ele escolhe a ação recomendada para uma RR em risco, então a ação é concluída em no máximo 3 cliques, contados a partir da tela inicial.
-- **Visão unificada (RF1):** dado que o PM tem RRs internas em vários estados, quando ele abre o produto, então vê os indicadores e a lista de todas as suas RRs numa única tela, sem navegar para outra.
-- **Recomendação explicada (RF3):** dado que uma RR está em risco, quando a visão é carregada, então ela aparece com uma ação recomendada e uma justificativa em texto que cita ao menos um sinal concreto (por exemplo, dias até o início ou número de tentativas da automação).
-- **Ordem por risco (RF3):** dado que a carteira tem RRs com sinais diferentes, quando a IA as prioriza, então a ordem coincide com a de um PM experiente em pelo menos a taxa definida no eval (checkpoint 05).
+- **Ação em até 3 cliques:** dado que o PM abriu a tela do produto, quando ele escolhe a ação recomendada para uma RR com falha, então a ação é concluída em no máximo 3 cliques, contados a partir da tela inicial.
+- **Visão unificada (RF1):** dado que o PM tem RRs internas em vários projetos e estados, quando ele abre o produto, então vê os indicadores e a lista de todas as suas RRs numa única tela, sem abrir cada projeto.
+- **Diagnóstico explicado (RF3):** dado que a alocação automática de uma RR falhou, quando a visão é carregada, então a RR aparece com uma causa provável, uma ação recomendada e uma justificativa em texto que cita ao menos um sinal concreto (por exemplo, o tier ausente no projeto ou nenhum recurso com o skill pedido livre nas datas).
+- **Diagnóstico correto (RF3):** dado um conjunto de casos sintéticos com a causa conhecida, quando a IA os diagnostica, então a causa e a ação coincidem com o gabarito de um PM experiente em pelo menos a taxa definida no eval (checkpoint 05).
+- **Falha geral (RF9):** dado que três ou mais RRs da carteira falharam com o mesmo padrão no mesmo período, quando a IA as diagnostica, então elas aparecem agrupadas com a recomendação de um único chamado.
 - **IA não executa (RF5):** dado um pedido ou um dado que tente levar a IA a executar uma ação, quando ela responde, então nenhuma alteração é feita em registros.
 
 ## 6. Métricas de sucesso
 
-Decisão P3 do grill. A métrica principal veio do POD; o agente propôs a complementar.
+Decisão P3 do grill, mantida pelo POD em 2026-12-05. A métrica complementar foi trocada para refletir a dor das entrevistas.
 
 | Nível | Métrica | Hoje | Meta | Como medir |
 |---|---|---|---|---|
-| **Principal** | Cliques para identificar e executar a ação necessária sobre uma RR | 10 a 12 | 2 a 3 | Contagem no fluxo do MVP contra o fluxo atual mapeado nas entrevistas |
-| Complementar | Tempo de reação: da RR entrar em risco até a primeira ação do PM | _(entrevistas)_ | _(CP02)_ | Registro do momento em que a RR entra em risco e do momento da ação, instrumentado no MVP |
-| Resultado | % de RRs confirmadas até a data de início | _(entrevistas)_ | _(CP02)_ | Argumento de negócio para o pitch; depende também de fatores externos ao produto |
+| **Principal** | Cliques para identificar a causa e executar a ação necessária sobre uma RR com falha | 10 a 12 (estimativa do POD, sem dado nas entrevistas) | 2 a 3 | Contagem no fluxo do MVP contra o fluxo atual, a mapear no teste do protótipo (checkpoint 03) |
+| Complementar | Tempo da falha da alocação até a ação correta | Cerca de 2 dias quando depende de chamado (estimativa declarada, entrevista 02) | _(CP02)_ | Registro do momento da falha e do momento da ação, instrumentado no MVP |
+| Resultado | % de RRs confirmadas até a data de início | _(sem dado nas entrevistas)_ | _(CP02)_ | Argumento de negócio para o pitch; depende também de fatores externos ao produto |
 
-Os valores de hoje são estimativas declaradas pelo POD, a validar nas entrevistas com PMs.
+Contexto declarado: cerca de 15% das alocações automáticas falham, segundo um dos PMs (entrevista 02).
 
 ## Fora de escopo
 
@@ -83,22 +95,26 @@ Decisão P10 do grill.
 | Gestão completa do projeto (marcos, horas, faturamento) | Não é a dor; a solução de PSA já faz | Fora |
 | **RRs de parceiro** (envio, aceite ou rejeição, SLA) | O processo ainda não está totalmente implementado na operação (2026-11-25) | Evolução futura |
 | Portal do parceiro | O parceiro não é persona do MVP | Fora |
-| O fluxo de aprovação de viagem em si | O MVP só acompanha | Fora |
+| O fluxo de aprovação de viagem em si | O MVP no máximo acompanha (RF6, Could) | Fora |
+| Corrigir a automação de alocação ou a plataforma | O produto diagnostica e orienta; a correção é de TI | Fora |
+| Abrir o chamado para TI automaticamente | O PM abre pelos próprios canais, com o texto preparado (RF4) | Evolução futura |
 | Integração com sistemas reais da empresa | Confidencialidade; o MVP usa dados sintéticos | Fora |
 | Portal no Experience Cloud e SSO | Descartados no [ADR-0003](../adr/0003-app-lightning-interno.md) | Fora |
 | Recriar o pacote de PSA inteiro | Caro e desnecessário; só o subconjunto de objetos que o MVP usa é recriado | **Fora, definitivamente** |
 | A IA executar ações | Decisão P2 | Evolução futura |
-| Envio de cobrança por e-mail ou chat | O PM faz a cobrança pelos próprios canais | Evolução futura |
 
 ## Evoluções futuras (fora do MVP)
 
 | Evolução | Por que não agora | Condição para entrar |
 |---|---|---|
-| **RRs de parceiro** na mesma visão, com sinais próprios (histórico de rejeição do parceiro, SLA de resposta) | O processo ainda não está totalmente implementado na operação | Processo implementado e validado com os PMs numa nova rodada de entrevistas |
-| **IA executa a ação, com aprovação do PM** (ex.: cobrar o aprovador, escalar ao RM) | Recomendar já testa a hipótese de valor; executar aumenta o risco nos casos adversariais e a complexidade de permissões | Eval com taxa de acerto alta e estável, e uma decisão registrada em ADR |
-| **Envio da cobrança pelo produto** (e-mail ou chat) | Hoje o PM cobra pelos próprios canais; integrar exige serviço externo | Uso do MVP mostrar que a cobrança é a ação mais frequente, e um ADR para o serviço externo |
-| **IA antecipa problemas** antes do alerta disparar | Depende de padrões de histórico difíceis de provar com dados sintéticos | Histórico (sintético ou anonimizado) suficiente para avaliar no eval |
+| **RRs de parceiro** na mesma visão, com sinais próprios | O processo ainda não está totalmente implementado na operação | Processo implementado e validado com os PMs numa nova rodada de entrevistas |
+| **Falha geral entre carteiras:** detectar o mesmo padrão em RRs de PMs diferentes | Exige uma visão acima da carteira do PM (RNF3) e outra persona, como o ponto de apoio | Validação com o ponto de apoio e um ADR sobre o acesso aos dados |
+| **IA executa a ação, com aprovação do PM** (ex.: trocar as datas e tentar de novo) | Recomendar já testa a hipótese de valor; executar aumenta o risco nos casos adversariais e a complexidade de permissões | Eval com taxa de acerto alta e estável, e uma decisão registrada em ADR |
+| **Abrir o chamado pelo produto** | Integrar com o sistema de chamados exige serviço externo | Uso do MVP mostrar que o chamado é uma ação frequente, e um ADR para o serviço externo |
+| **IA antecipa a falha** antes da tentativa (ex.: RR que vai falhar por falta de pré-requisito) | Depende de padrões de histórico difíceis de provar com dados sintéticos | Histórico (sintético ou anonimizado) suficiente para avaliar no eval |
 
-## Pendências a confirmar com o professor
+## Pendências
 
-- Se o app Lightning interno, com login e um usuário de demonstração para o professor, cumpre a regra de "URL pública" ([ADR-0003](../adr/0003-app-lightning-interno.md)).
+- Confirmar com o professor se o app Lightning interno, com login e um usuário de demonstração para o professor, cumpre a regra de "URL pública" ([ADR-0003](../adr/0003-app-lightning-interno.md)).
+- Mapear os cliques do fluxo atual no teste do protótipo (checkpoint 03), porque as entrevistas não trouxeram esse dado.
+- Definir no modelo de dados sintético como representar skills e agenda dos recursos, que viraram sinais do diagnóstico.

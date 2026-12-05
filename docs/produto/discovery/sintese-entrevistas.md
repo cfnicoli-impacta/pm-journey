@@ -2,7 +2,7 @@
 
 > **Fontes:** [entrevista 01](entrevista-01.md) e [entrevista 02](entrevista-02.md), ambas assíncronas, em 2026-12-02.
 > **Limites:** 2 entrevistados, um deles ponto de apoio dos outros PMs (não é PM típico). A mensagem 2 (confiança na IA) só teve resposta parcial de um deles. Cliques e telas não foram informados.
-> **Status:** evidência a discutir no POD. Nada aqui muda o PRD até o POD decidir.
+> **Status:** decidido. Em 2026-12-05 o POD aceitou o reposicionamento da IA para o diagnóstico da falha, manteve cliques como métrica principal e rebaixou o RF6 para Could (ver o [diário do checkpoint 02](../../diario/checkpoint-02.md)).
 
 ## Situação das hipóteses
 
@@ -44,7 +44,7 @@ Frequência declarada: cerca de 15% das alocações falham (entrevista 02).
 | B | B1, depois B3 | O PM priorizou a RR **não tentada** com a data mais próxima, não a que falhou |
 | C | C2 primeiro; C3 sem problema | Confirma a regra da aprovação automática: viagem pendente **não** é risco. C1 foi considerada mal definida ("pendente de quê?") |
 
-## Recomendação do agente (a decidir pelo POD)
+## Recomendação do agente (aceita pelo POD em 2026-12-05)
 
 **Reposicionar a IA de "priorizar a carteira" para "diagnosticar a falha da alocação e recomendar a próxima ação".**
 
