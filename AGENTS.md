@@ -34,6 +34,8 @@ O agente propõe e executa. **O POD decide, revisa e responde pelo resultado** (
 
 **O problema vem do POD, não do agente.** O agente não descreve dores, processos ou regras de negócio por conta própria: pergunta (grill), registra o que o POD confirmou e marca o resto como hipótese a validar. Quando o POD escolher algo diferente da recomendação do agente, o agente registra a escolha como intervenção no diário do checkpoint.
 
+**Toda dor declarada pelo POD é hipótese até ter evidência de usuário.** O agente marca a origem de cada dor (POD ou entrevista) nos artefatos de produto.
+
 ## 3. Stack
 
 | Item | Decisão | Registro |

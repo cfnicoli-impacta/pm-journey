@@ -75,4 +75,6 @@ A métrica principal (cliques) precisaria ser revista: o tempo até resolver a f
 1. **POD decide** se aceita o reposicionamento e registra no diário do checkpoint 02.
 2. **Acompanhamento** com o entrevistado 01: as 3 perguntas de confiança na IA, agora sobre o diagnóstico.
 3. **Acompanhamento** com o entrevistado 02: com que frequência a causa da falha é erro do PM e com que frequência é a plataforma, e a mensagem 2.
+
+> **Atualização (2026-12-07):** os passos 2 e 3 não serão feitos. O POD vai inferir a solução com base na própria experiência, e a validação passa para o teste do protótipo (checkpoint 03). Ver o [diário do checkpoint 02](../../diario/checkpoint-02.md#4-onde-o-pod-interveio).
 4. Se o reposicionamento for aceito: atualizar Lean Canvas, hipótese, PRD e o roteiro do grill, e montar os cenários do eval por causa da falha.

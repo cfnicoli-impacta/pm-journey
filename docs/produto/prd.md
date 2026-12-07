@@ -154,4 +154,4 @@ Levantadas a partir das specs 001 a 004. O modelo é recriado a partir da **docu
 - Confirmar com o professor se o app Lightning interno, com login e um usuário de demonstração para o professor, cumpre a regra de "URL pública" ([ADR-0003](../adr/0003-app-lightning-interno.md)).
 - Mapear os cliques do fluxo atual no teste do protótipo (checkpoint 03), porque as entrevistas não trouxeram esse dado.
 - Definir no `/speckit-plan` (checkpoint 04) como representar skills e agenda dos recursos, que viraram sinais do diagnóstico (ver as entidades acima).
-- Validar com os PMs o mapa de causa para ação da [spec 003](../specs/003-diagnostico-ia/spec.md) (FR-003) e a frequência de cada causa, nas perguntas de acompanhamento.
+- Validar com os PMs o mapa de causa para ação da [spec 003](../specs/003-diagnostico-ia/spec.md) (FR-003) e a frequência de cada causa no teste do protótipo (checkpoint 03); não haverá perguntas de acompanhamento (decisão do POD, 2026-12-07).
