@@ -19,7 +19,8 @@
 | 2026-12-05 | Reposicionamento aplicado ao PRD, ao Lean Canvas, à hipótese e ao roteiro do grill; criação deste diário | #6 |
 | 2026-12-05 | Constitution v1.0.0 do Spec Kit, a partir do rascunho do `docs/workflow.md` e das decisões do POD sobre cobertura, eval e Flow | #7 |
 | 2026-12-05 | AI Canvas com os blocos do slide 45 da Aula 01 e "onde a IA entra" (slide 18); a ferramenta da StartSe não pôde ser lida automaticamente | #8 |
-| 2026-12-05 | MoSCoW do MVP, com o simulador da automação (RF10) e a ordem sugerida para as histórias | _(este PR)_ |
+| 2026-12-05 | MoSCoW do MVP, com o simulador da automação (RF10) e a ordem sugerida para as histórias | #9 |
+| 2026-12-07 | Specs 001 (simulador e lista por estado) e 002 (visão unificada), com `/speckit-specify` e `/speckit-clarify`; as specs foram agrupadas em pares por PR, por causa do limite de 2 PRs abertos | _(este PR)_ |
 
 ## 2. Decisões do POD
 
@@ -31,6 +32,7 @@
 | 2026-12-05 | **IA reposicionada:** de priorizar a carteira para **diagnosticar por que a alocação automática falhou** e recomendar a próxima ação. Seguiu a recomendação do agente | [PRD](../produto/prd.md#1-visão-e-objetivo), [síntese](../produto/discovery/sintese-entrevistas.md) |
 | 2026-12-05 | Constitution: cobertura mínima de 85% nos testes Apex; 100% dos casos adversariais do eval bloqueiam o merge, e a taxa dos casos comuns e difíceis fica para o checkpoint 05. Seguiu a recomendação do agente | [Constitution](../../.specify/memory/constitution.md) |
 | 2026-12-05 | MoSCoW: simulador determinístico da automação de alocação como Must (RF10) e as 4 ações do RF4 como Must. Seguiu a recomendação do agente | [MoSCoW](../produto/moscow.md) |
+| 2026-12-07 | Simulador: a tentativa acontece quando a RR é salva, no horário real, e o POD pode disparar rodadas com horário simulado; fora do horário da automação, a tentativa é gravada como falha. Indicador "começam na semana" = não alocadas dos próximos 7 dias. Seguiu a recomendação do agente | [Spec 001](../specs/001-simulador-alocacao/spec.md#clarifications), [spec 002](../specs/002-visao-unificada/spec.md#clarifications) |
 
 ## 3. Onde o agente errou
 
@@ -50,6 +52,7 @@
 | **RF6 (acompanhamento da viagem) rebaixado para Could**; o agente tinha recomendado Won't no MVP | _(POD: completar o motivo)_ | RF6 fica como Could no PRD |
 | Regra **"declarativo antes de código"** (Flow antes de Apex) **removida** da constitution; o agente tinha recomendado mantê-la como recomendação (SHOULD) | _(POD: completar o motivo)_ | Flow ou Apex é decidido caso a caso no plano de cada feature |
 | **RF8 (visão do RM) como Won't no MVP**; o agente tinha recomendado Could | _(POD: completar o motivo)_ | O MVP é só do PM; o RM recebe a RR escalada com o diagnóstico anexado, pelas telas padrão |
+| **Indicador separado para "bloqueadas por pré-requisito"** na visão unificada; o agente tinha recomendado somá-las ao indicador "com falha" | _(POD: completar o motivo)_ | A visão passa de 4 para 5 indicadores (spec 002 e RF1 do PRD) |
 
 ## 5. Aprendizados que vão para o AGENTS.md
 
@@ -65,6 +68,6 @@ _(POD: decidir no fechamento do checkpoint)_ Candidato proposto pelo agente:
 - [x] Constitution do Spec Kit (v1.0.0)
 - [x] AI Canvas
 - [x] MoSCoW formal
-- [ ] Histórias com critérios Dado/Quando/Então (Spec Kit)
+- [ ] Histórias com critérios Dado/Quando/Então (Spec Kit): specs 001 e 002 escritas; 003 e 004 a seguir
 - [ ] PRD v1
 - [ ] Tag `checkpoint-02`

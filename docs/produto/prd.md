@@ -26,7 +26,7 @@ Decisão P8 do grill, revista com as entrevistas. Os IDs foram mantidos para nã
 
 | ID | Prioridade | Requisito | Origem |
 |---|---|---|---|
-| RF1 | **Must** | **Visão inicial unificada por PM:** uma única tela reúne os indicadores da carteira (alocadas, com falha, não tentadas, começam na semana) e a lista de RRs de **todos os projetos do PM**, sem abrir cada projeto | P8 do grill; entrevista 01 ("consolidado por PM, e não por projeto") |
+| RF1 | **Must** | **Visão inicial unificada por PM:** uma única tela reúne os indicadores da carteira (alocadas, com falha, bloqueadas por pré-requisito, não tentadas, não alocadas que começam nos próximos 7 dias; [spec 002](../specs/002-visao-unificada/spec.md)) e a lista de RRs de **todos os projetos do PM**, sem abrir cada projeto | P8 do grill; entrevista 01 ("consolidado por PM, e não por projeto") |
 | RF2 | **Must** | **Lista de RRs internas da carteira** com o estado da alocação automática (alocada, falhou, não tentada, bloqueada por pré-requisito) e filtro por estado | Mock F2; entrevistas |
 | RF3 | **Must** | **Diagnóstico da falha (IA):** para cada RR cuja alocação falhou ou não rodou, a IA indica a **causa provável**, os sinais que a sustentam e a **ação recomendada**, em linguagem natural | Entrevistas 01 e 02 |
 | RF4 | **Must** | **Ações diretas na tela:** corrigir a RR, trocar as datas e tentar de novo, escalar ao RM para alocação manual, ou **preparar o chamado para TI** com a evidência pronta para o PM copiar. O PM abre o chamado pelos próprios canais | Entrevistas 01 e 02 |
