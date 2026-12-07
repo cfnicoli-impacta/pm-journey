@@ -22,7 +22,8 @@
 | 2026-12-05 | MoSCoW do MVP, com o simulador da automação (RF10) e a ordem sugerida para as histórias | #9 |
 | 2026-12-07 | Specs 001 (simulador e lista por estado) e 002 (visão unificada), com `/speckit-specify` e `/speckit-clarify`; as specs foram agrupadas em pares por PR, por causa do limite de 2 PRs abertos | #10 |
 | 2026-12-07 | Specs 003 (diagnóstico da IA, com o mapa de causa para ação e o eval) e 004 (ações diretas, com o estado "escalada ao RM" e a instrumentação dos cliques) | #11 |
-| 2026-12-07 | PRD v1: rastreabilidade de cada requisito para a sua spec, metas das métricas complementar e de resultado, e entidades do modelo de dados como entrada do plano | _(este PR)_ |
+| 2026-12-07 | PRD v1: rastreabilidade de cada requisito para a sua spec, metas das métricas complementar e de resultado, e entidades do modelo de dados como entrada do plano | #12 |
+| 2026-12-07 | Motivos das intervenções do POD registrados, validações movidas para o teste do protótipo e aprendizado do checkpoint incluído no AGENTS.md | _(este PR)_ |
 
 ## 2. Decisões do POD
 
@@ -51,17 +52,18 @@
 | Intervenção | Motivo | Resultado |
 |---|---|---|
 | Entrevistas **assíncronas**, com as respostas trazidas em **fotos** | Não transferir dados diretamente de um ativo da empresa | Nenhum texto original entrou no repositório; o agente registrou só a versão anonimizada |
-| O POD ajustou o texto de 3 cenários ao enviar (A1, B2 e C3) | _(POD: completar o motivo)_ | Os registros indicam a versão enviada |
-| **Cliques mantidos como métrica principal**; o agente tinha recomendado trocar por "tempo da falha até a ação correta", porque as entrevistas não trouxeram dado de cliques | _(POD: completar o motivo)_ | Cliques continuam como principal, com a linha de base a mapear no teste do protótipo (checkpoint 03). O tempo da falha até a ação virou a métrica complementar, no lugar do tempo de reação |
-| **RF6 (acompanhamento da viagem) rebaixado para Could**; o agente tinha recomendado Won't no MVP | _(POD: completar o motivo)_ | RF6 fica como Could no PRD |
-| Regra **"declarativo antes de código"** (Flow antes de Apex) **removida** da constitution; o agente tinha recomendado mantê-la como recomendação (SHOULD) | _(POD: completar o motivo)_ | Flow ou Apex é decidido caso a caso no plano de cada feature |
-| **RF8 (visão do RM) como Won't no MVP**; o agente tinha recomendado Could | _(POD: completar o motivo)_ | O MVP é só do PM; o RM recebe a RR escalada com o diagnóstico anexado, pelas telas padrão |
-| **Indicador separado para "bloqueadas por pré-requisito"** na visão unificada; o agente tinha recomendado somá-las ao indicador "com falha" | _(POD: completar o motivo)_ | A visão passa de 4 para 5 indicadores (spec 002 e RF1 do PRD) |
-| **Sugestão determinística de datas** na ação "trocar as datas e tentar de novo", mantendo a opção de o PM informar as datas; o agente tinha recomendado só o PM informar, por simplicidade | _(POD: completar o motivo)_ | A spec 004 ganha a sugestão do próximo período livre com recurso compatível (FR-005) |
+| O POD ajustou o texto de 3 cenários ao enviar (A1, B2 e C3) | Aproximar os cenários da situação real dos PMs | Os registros indicam a versão enviada |
+| **Cliques mantidos como métrica principal**; o agente tinha recomendado trocar por "tempo da falha até a ação correta", porque as entrevistas não trouxeram dado de cliques | A ideia central do produto, além da IA, sempre foi otimizar a jornada do PM na interface (PM Journey) | Cliques continuam como principal, com a linha de base a mapear no teste do protótipo (checkpoint 03). O tempo da falha até a ação virou a métrica complementar, no lugar do tempo de reação |
+| **RF6 (acompanhamento da viagem) rebaixado para Could**; o agente tinha recomendado Won't no MVP | Tamanho do MVP | RF6 fica como Could no PRD |
+| Regra **"declarativo antes de código"** (Flow antes de Apex) **removida** da constitution; o agente tinha recomendado mantê-la como recomendação (SHOULD) | O POD tem mais controle sobre o código Apex do que sobre a automação declarativa | Flow ou Apex é decidido caso a caso no plano de cada feature |
+| **RF8 (visão do RM) como Won't no MVP**; o agente tinha recomendado Could | Foge do escopo do MVP | O MVP é só do PM; o RM recebe a RR escalada com o diagnóstico anexado, pelas telas padrão |
+| **Indicador separado para "bloqueadas por pré-requisito"** na visão unificada; o agente tinha recomendado somá-las ao indicador "com falha" | A causa de uma falha é mais complexa do que um pré-requisito ausente; misturar as duas no mesmo indicador esconde essa diferença | A visão passa de 4 para 5 indicadores (spec 002 e RF1 do PRD) |
+| **Sugestão determinística de datas** na ação "trocar as datas e tentar de novo", mantendo a opção de o PM informar as datas; o agente tinha recomendado só o PM informar, por simplicidade | A sugestão poupa tempo, e a opção de digitar mantém o controle com o PM | A spec 004 ganha a sugestão do próximo período livre com recurso compatível (FR-005) |
+| **Sem perguntas de acompanhamento** aos 2 PMs; o agente tinha recomendado fazê-las (confiança no diagnóstico, frequência de cada causa e mapa de causa para ação) | O POD vai inferir a solução com base na própria experiência | A validação do mapa de causa para ação, da frequência das causas e dos casos difíceis do eval passa para o teste do protótipo (checkpoint 03). Até lá, o gabarito do eval reflete a visão do POD, e isso é um risco registrado no AI Canvas |
 
 ## 5. Aprendizados que vão para o AGENTS.md
 
-_(POD: decidir no fechamento do checkpoint)_ Candidato proposto pelo agente:
+Aceito pelo POD em 2026-12-07 e incluído no [AGENTS.md](../../AGENTS.md#2-papel-do-agente):
 
 - **Toda dor declarada pelo POD é hipótese até ter evidência de usuário.** O agente marca a origem de cada dor (POD ou entrevista) nos artefatos de produto.
 
@@ -69,7 +71,7 @@ _(POD: decidir no fechamento do checkpoint)_ Candidato proposto pelo agente:
 
 - [x] Evidências de discovery: [2 entrevistas](../produto/discovery/) e [síntese](../produto/discovery/sintese-entrevistas.md)
 - [x] Reposicionamento da IA decidido e aplicado ao PRD, ao Lean Canvas e à hipótese
-- [ ] Perguntas de acompanhamento aos 2 PMs: confiança no diagnóstico e frequência de cada causa
+- [x] ~~Perguntas de acompanhamento aos 2 PMs~~: não serão feitas (decisão do POD, 2026-12-07); a validação passa para o teste do protótipo (checkpoint 03)
 - [x] Constitution do Spec Kit (v1.0.0)
 - [x] AI Canvas
 - [x] MoSCoW formal
