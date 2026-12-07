@@ -21,7 +21,8 @@
 | 2026-12-05 | AI Canvas com os blocos do slide 45 da Aula 01 e "onde a IA entra" (slide 18); a ferramenta da StartSe não pôde ser lida automaticamente | #8 |
 | 2026-12-05 | MoSCoW do MVP, com o simulador da automação (RF10) e a ordem sugerida para as histórias | #9 |
 | 2026-12-07 | Specs 001 (simulador e lista por estado) e 002 (visão unificada), com `/speckit-specify` e `/speckit-clarify`; as specs foram agrupadas em pares por PR, por causa do limite de 2 PRs abertos | #10 |
-| 2026-12-07 | Specs 003 (diagnóstico da IA, com o mapa de causa para ação e o eval) e 004 (ações diretas, com o estado "escalada ao RM" e a instrumentação dos cliques) | _(este PR)_ |
+| 2026-12-07 | Specs 003 (diagnóstico da IA, com o mapa de causa para ação e o eval) e 004 (ações diretas, com o estado "escalada ao RM" e a instrumentação dos cliques) | #11 |
+| 2026-12-07 | PRD v1: rastreabilidade de cada requisito para a sua spec, metas das métricas complementar e de resultado, e entidades do modelo de dados como entrada do plano | _(este PR)_ |
 
 ## 2. Decisões do POD
 
@@ -35,6 +36,7 @@
 | 2026-12-05 | MoSCoW: simulador determinístico da automação de alocação como Must (RF10) e as 4 ações do RF4 como Must. Seguiu a recomendação do agente | [MoSCoW](../produto/moscow.md) |
 | 2026-12-07 | Simulador: a tentativa acontece quando a RR é salva, no horário real, e o POD pode disparar rodadas com horário simulado; fora do horário da automação, a tentativa é gravada como falha. Indicador "começam na semana" = não alocadas dos próximos 7 dias. Seguiu a recomendação do agente | [Spec 001](../specs/001-simulador-alocacao/spec.md#clarifications), [spec 002](../specs/002-visao-unificada/spec.md#clarifications) |
 | 2026-12-07 | Mapa de causa para ação do diagnóstico (skills desatualizados: escalar ao RM; pré-requisito ausente: preparar o chamado); RRs bloqueadas por pré-requisito diagnosticadas por regra fixa, sem IA; sem nível de confiança, com as duas causas quando os sinais competem; novo estado "escalada ao RM"; texto do chamado por modelo fixo. Seguiu a recomendação do agente | [Spec 003](../specs/003-diagnostico-ia/spec.md#clarifications), [spec 004](../specs/004-acoes-diretas/spec.md#clarifications) |
+| 2026-12-07 | Metas do PRD v1: ação correta no mesmo dia útil da falha em pelo menos 80% das falhas; % de RRs confirmadas até o início sem meta numérica, só com a direção. Seguiu a recomendação do agente | [PRD](../produto/prd.md#6-métricas-de-sucesso) |
 
 ## 3. Onde o agente errou
 
@@ -72,5 +74,5 @@ _(POD: decidir no fechamento do checkpoint)_ Candidato proposto pelo agente:
 - [x] AI Canvas
 - [x] MoSCoW formal
 - [x] Histórias com critérios Dado/Quando/Então (Spec Kit): specs 001 a 004, uma por épico Must
-- [ ] PRD v1
+- [x] PRD v1
 - [ ] Tag `checkpoint-02`
