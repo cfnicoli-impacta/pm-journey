@@ -103,7 +103,7 @@ O POD carrega e recria, quando quiser, um conjunto de dados sintéticos com PMs,
 **Lista de RRs (RF2)**
 
 - **FR-011**: O PM MUST ver uma lista das RRs internas da própria carteira com: projeto, papel, skill pedido, datas, dias até o início, estado da alocação, data da última tentativa e mensagem da última tentativa.
-- **FR-012**: O PM MUST poder filtrar a lista por estado da alocação: alocada, falhou, não tentada, bloqueada por pré-requisito.
+- **FR-012**: O PM MUST poder filtrar a lista por estado da alocação: alocada, falhou, não tentada, bloqueada por pré-requisito e escalada ao RM (estado criado pela [spec 004](../004-acoes-diretas/spec.md)).
 - **FR-013**: A lista MUST vir ordenada por dias até o início, das RRs mais próximas para as mais distantes.
 - **FR-014**: O PM MUST ver só as RRs da própria carteira (RNF3); o acesso à lista é concedido por um conjunto de permissões do app.
 - **FR-015**: A lista MUST incluir só RRs internas; RRs de parceiro ficam fora do MVP.
