@@ -160,7 +160,7 @@ O POD roda um eval offline com casos sintéticos de gabarito conhecido e compara
 
 ## Assumptions
 
-- O mapa de causa para ação (FR-003) foi decidido pelo POD a partir das entrevistas; a validação com o entrevistado 01, que é o ponto de apoio, é hipótese a confirmar.
+- O mapa de causa para ação (FR-003) foi decidido pelo POD a partir das entrevistas e da própria experiência; é hipótese a confirmar no teste do protótipo (checkpoint 03).
 - O modelo e o provedor de IA são escolhidos por ADR no checkpoint 04 (constitution, princípio VII).
 - A taxa mínima dos casos comuns e difíceis é definida no checkpoint 05 (constitution, princípio VI).
 - O diagnóstico por regras do eval só existe no eval e não aparece para o PM, exceto nas RRs bloqueadas por pré-requisito (FR-005).

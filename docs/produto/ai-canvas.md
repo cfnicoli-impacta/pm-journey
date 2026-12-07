@@ -51,7 +51,7 @@ Todos **sintéticos**, gerados pelo POD no modelo de dados do MVP. Nenhum dado r
 
 **Minimização (RNF4):** a IA **não recebe nomes de pessoas**. Os recursos chegam como contagens, e o PM como identificador interno. Se o diagnóstico precisar apontar um recurso, ele usa um identificador que a tela resolve depois.
 
-**Gabarito:** cada caso sintético tem a causa e a ação esperadas, definidas pelo POD a partir das entrevistas. A validação dos casos difíceis com o entrevistado 01, que é o ponto de apoio dos PMs, é **hipótese a confirmar**.
+**Gabarito:** cada caso sintético tem a causa e a ação esperadas, definidas pelo POD a partir das entrevistas e da própria experiência. Não haverá perguntas de acompanhamento aos PMs (decisão do POD, 2026-12-07); a validação dos casos difíceis passa para o teste do protótipo (checkpoint 03) e, até lá, é **hipótese a confirmar**.
 
 **Modelo de IA:** a escolha do modelo e do provedor fica para um ADR no checkpoint 04 (constitution, princípio VII).
 
@@ -93,4 +93,4 @@ De 10 a 20 casos em `evals/`, como pede o bootcamp. Proposta de distribuição:
 | **Privacidade e LGPD** | Nomes de recursos enviados ao provedor de IA | Só contagens e identificadores (RNF4); dados sintéticos no MVP; provedor definido por ADR |
 | **IA indisponível ou lenta** | O provedor não responde | A tela funciona sem o diagnóstico, com a mensagem de erro original (RNF2) |
 | **Custo** | Diagnóstico refeito a cada abertura da tela | Recalcular só quando a RR muda ou uma tentativa termina (RNF5) |
-| **Validade dos dados sintéticos** | O eval acerta em casos que não refletem a operação real | Casos montados a partir das causas relatadas nas entrevistas; validação com os PMs no teste do protótipo (checkpoint 03) |
+| **Validade dos dados sintéticos** | O eval acerta em casos que não refletem a operação real | Casos montados a partir das causas relatadas nas entrevistas e da experiência do POD; validação do gabarito e do mapa de causa para ação com os PMs no teste do protótipo (checkpoint 03) |
