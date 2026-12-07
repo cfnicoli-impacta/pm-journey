@@ -6,7 +6,7 @@
 > **Acreditamos que** uma tela única por PM, em que a IA diagnostica por que a alocação automática de cada RR falhou e recomenda a próxima ação com a evidência,
 > **para** Gerentes de Projetos (PM) que dependem de RRs internas,
 > **vai gerar** menos esforço e menos dependência de um ponto de apoio, de chamados para TI e da alocação manual para resolver as falhas de alocação.
-> **Saberemos que é verdade quando** o número de cliques para identificar a causa e executar a ação cair de 10 a 12 para 2 a 3, e o tempo da falha até a ação correta diminuir em relação à linha de base declarada nas entrevistas.
+> **Saberemos que é verdade quando** o número de cliques para identificar a causa e executar a ação cair de 10 a 12 para 2 a 3, e a ação correta acontecer no mesmo dia útil da falha em pelo menos 80% das falhas (hoje, cerca de 2 dias quando depende de chamado).
 
 ## Como cada parte se conecta
 
