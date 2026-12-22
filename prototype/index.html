@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM Journey · Protótipo (checkpoint 03)</title>
+<!--
+  Protótipo navegável do checkpoint 03. HTML + JavaScript puro, sem build e sem dependências.
+  Dados 100% sintéticos. Não usa o design system do produto (ADR do checkpoint 03).
+  Histórias cobertas: specs 001 (lista por estado), 002 (visão unificada),
+  003 (diagnóstico) e 004 (ações diretas). Ver prototype/README.md.
+-->
+<link rel="stylesheet" href="css/prototipo.css">
+</head>
+<body>
+<a class="pular" href="#lista-titulo">Pular para a lista de RRs</a>
+
+<header class="topo">
+  <div class="marca"><span class="logo" aria-hidden="true">PJ</span> PM Journey</div>
+  <nav class="abas" aria-label="Seções do app">
+    <a href="#" aria-current="page">Minha carteira</a>
+  </nav>
+  <div class="usuario">
+    <span id="usuario-nome"></span>
+    <span class="data-simulada" id="data-simulada"></span>
+  </div>
+</header>
+
+<main id="app">
+  <!-- spec 002: faixa de resumo e indicadores -->
+  <section class="faixa" id="faixa" aria-label="Resumo do dia"></section>
+  <section class="indicadores" id="indicadores" aria-label="Indicadores da carteira (clique para filtrar a lista)"></section>
+  <p class="aviso" id="aviso-ia" hidden></p>
+
+  <div class="corpo">
+    <!-- specs 001 e 002: lista de RRs com estado, filtros e ordem -->
+    <section class="cartao lista" aria-labelledby="lista-titulo">
+      <div class="lista-topo">
+        <h2 id="lista-titulo" tabindex="-1">Minhas RRs internas <span class="contador" id="lista-contagem"></span></h2>
+        <div class="filtros">
+          <label>Projeto
+            <select id="filtro-projeto" data-key="filtro-projeto"></select>
+          </label>
+          <label>Estado
+            <select id="filtro-estado" data-key="filtro-estado"></select>
+          </label>
+          <button type="button" class="botao discreto" id="limpar-filtros" data-key="limpar">Limpar filtros</button>
+        </div>
+      </div>
+      <p class="filtro-ativo" id="filtro-ativo" aria-live="polite"></p>
+      <div class="tabela-rolagem">
+        <table class="tabela" id="tabela">
+          <caption class="sr">RRs internas da carteira, ordenadas pelos dias até o início</caption>
+          <thead>
+            <tr>
+              <th scope="col">RR e projeto</th>
+              <th scope="col">Pedido</th>
+              <th scope="col">Início</th>
+              <th scope="col">Estado da alocação</th>
+              <th scope="col">Diagnóstico</th>
+              <th scope="col">Ação</th>
+              <th scope="col" class="col-gabarito" hidden>Gabarito (POD)</th>
+            </tr>
+          </thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- fila lateral: as RRs que precisam de ação, com a ação recomendada -->
+    <aside class="cartao fila" aria-labelledby="fila-titulo">
+      <h2 id="fila-titulo">Precisam de ação <span class="contador" id="fila-contagem"></span></h2>
+      <p class="sub">Da mais próxima para a mais distante do início.</p>
+      <ol class="fila-itens" id="fila"></ol>
+    </aside>
+  </div>
+</main>
+
+<!-- spec 003: detalhe do diagnóstico, a 1 clique da linha -->
+<aside class="gaveta" id="gaveta" aria-labelledby="gaveta-titulo" hidden>
+  <div class="gaveta-conteudo" id="gaveta-conteudo"></div>
+</aside>
+
+<!-- spec 004: confirmação das ações -->
+<dialog id="dlg" aria-labelledby="dlg-titulo"></dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<footer class="rodape">
+  <span>Protótipo para teste de fluxo · dados 100% sintéticos · a "IA" é simulada</span>
+  <button type="button" class="botao discreto" id="abrir-pod" data-sem-clique>Painel do POD (moderador)</button>
+</footer>
+
+<!-- painel do moderador: tarefas, medição e controles do simulador. Cliques aqui não contam. -->
+<section class="painel-pod" id="painel-pod" aria-labelledby="pod-titulo" hidden></section>
+
+<script src="js/dados.js"></script>
+<script src="js/simulador.js"></script>
+<script src="js/diagnostico.js"></script>
+<script src="js/medicao.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

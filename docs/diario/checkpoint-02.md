@@ -77,4 +77,4 @@ Aceito pelo POD em 2026-12-07 e incluído no [AGENTS.md](../../AGENTS.md#2-papel
 - [x] MoSCoW formal
 - [x] Histórias com critérios Dado/Quando/Então (Spec Kit): specs 001 a 004, uma por épico Must
 - [x] PRD v1
-- [ ] Tag `checkpoint-02`
+- [x] Tag `checkpoint-02`
